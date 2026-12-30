@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresar · Peajes UY</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/ingreso.js"></script>
+</head>
+<body class="ingreso">
+  <main class="ingreso-caja">
+    <section class="ingreso-form">
+      <p class="marca"><img src="favicon.svg" alt="" width="32" height="32">Peajes UY</p>
+      <h1>Ingresá a tu cuenta</h1>
+      <form id="formIngreso" novalidate>
+        <fieldset class="segmentos">
+          <legend class="oculto">Tipo de usuario</legend>
+          <label><input type="radio" name="rol" value="propietario" checked><span>Propietario</span></label>
+          <label><input type="radio" name="rol" value="administrador"><span>Administrador</span></label>
+        </fieldset>
+        <label class="campo">Cédula
+          <input name="cedula" inputmode="numeric" autocomplete="username" placeholder="Sin puntos ni guion" required>
+        </label>
+        <label class="campo">Contraseña
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <p id="error" class="aviso aviso-error" role="alert" hidden></p>
+        <button class="boton boton-ancho">Ingresar</button>
+      </form>
+      <div class="demo">
+        <p>Es una demostración con datos ficticios. Completá el formulario con una cuenta de prueba:</p>
+        <button type="button" class="boton boton-suave" data-rol="propietario" data-cedula="23456789" data-password="prop.123">Propietario</button>
+        <button type="button" class="boton boton-suave" data-rol="administrador" data-cedula="12345678" data-password="admin.123">Administrador</button>
+      </div>
+    </section>
+    <svg class="escena" viewBox="0 0 560 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <pattern id="rayas" width="44" height="14" patternUnits="userSpaceOnUse"><rect width="44" height="14" fill="#fff"/><path d="M6 0h22l-6 14H0z" fill="#d8402b"/></pattern>
+      </defs>
+      <rect width="560" height="640" fill="#0b6b43"/>
+      <path d="M0 440q140-70 290-30t270-20v250H0z" fill="#095a38"/>
+      <rect y="500" width="560" height="140" fill="#26302b"/>
+      <path d="M0 572h560" stroke="#ffc220" stroke-width="5" stroke-dasharray="46 34"/>
+      <g>
+        <rect x="86" y="140" width="12" height="362" fill="#c9d2cc"/><rect x="462" y="140" width="12" height="362" fill="#c9d2cc"/>
+        <rect x="74" y="132" width="412" height="14" fill="#c9d2cc"/>
+        <rect x="112" y="92" width="336" height="150" rx="14" fill="#0b6b43" stroke="#fff" stroke-width="5"/>
+        <g fill="#fff" font-family="Overpass, Arial, sans-serif" font-weight="800">
+          <text x="138" y="142" font-size="36">Peaje Pando</text>
+          <text x="138" y="180" font-size="23" font-weight="600">Automóvil</text><text x="422" y="180" font-size="23" text-anchor="end">$ 100</text>
+          <text x="138" y="214" font-size="23" font-weight="600">Camión</text><text x="422" y="214" font-size="23" text-anchor="end">$ 300</text>
+        </g>
+      </g>
+      <g class="auto">
+        <path d="M70 512q4-26 34-28l22-30q6-8 18-8h58q12 0 20 9l24 28 34 6q14 3 14 18v19H70z" fill="#fff"/>
+        <path d="M136 484l16-22q3-4 9-4h15v26zM186 458h15q6 0 10 5l17 21h-42z" fill="#26302b"/>
+        <rect x="280" y="498" width="14" height="9" rx="3" fill="#ffc220"/>
+        <g fill="#111814" stroke="#c9d2cc" stroke-width="6"><circle cx="118" cy="527" r="18"/><circle cx="248" cy="527" r="18"/></g>
+      </g>
+      <rect x="484" y="432" width="26" height="94" rx="4" fill="#ffc220"/>
+      <g class="barrera"><rect x="316" y="448" width="190" height="14" rx="3" fill="url(#rayas)"/></g>
+      <circle cx="497" cy="455" r="8" fill="#26302b"/>
+    </svg>
+  </main>
+</body>
+</html>

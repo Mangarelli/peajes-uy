@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi cuenta · Peajes UY</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/propietario.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <div class="ancho barra-fila">
+      <p class="marca"><img src="favicon.svg" alt="" width="28" height="28">Peajes UY</p>
+      <div class="barra-usuario"><span id="usuario"></span><button id="salir" class="boton boton-barra">Salir</button></div>
+    </div>
+  </header>
+  <main class="ancho" id="contenido" hidden>
+    <section class="cuenta">
+      <div class="cartel">
+        <p>Saldo disponible</p>
+        <strong id="saldo"></strong>
+        <p id="minimo"></p>
+        <button class="boton boton-ambar" id="abrirRecarga">Recargar saldo</button>
+      </div>
+      <div class="cuenta-datos">
+        <h1 id="nombre"></h1>
+        <p id="estado"></p>
+        <p id="alertaSaldo" class="aviso aviso-atencion" hidden></p>
+        <dl class="indicadores" id="indicadores"></dl>
+      </div>
+    </section>
+    <section>
+      <h2>Mis vehículos</h2>
+      <div id="vehiculos" class="vehiculos"></div>
+    </section>
+    <div class="columnas">
+      <section class="panel">
+        <h2>Gasto por mes</h2>
+        <div id="grafico"></div>
+      </section>
+      <section class="panel">
+        <div class="titulo-fila"><h2>Notificaciones</h2><button id="borrar" class="boton boton-suave">Borrar todas</button></div>
+        <div id="notificaciones" class="desplazable"></div>
+      </section>
+    </div>
+    <section class="panel">
+      <h2>Bonificaciones asignadas</h2>
+      <div id="bonificaciones"></div>
+    </section>
+    <section class="panel">
+      <div class="titulo-fila">
+        <h2>Mis tránsitos</h2>
+        <div class="filtros">
+          <label>Vehículo <select id="filtroVehiculo"></select></label>
+          <label>Puesto <select id="filtroPuesto"></select></label>
+          <button id="exportar" class="boton boton-suave">Descargar CSV</button>
+        </div>
+      </div>
+      <div id="transitos"></div>
+      <button id="verMas" class="boton boton-suave" hidden></button>
+    </section>
+  </main>
+  <dialog id="recarga" aria-labelledby="tituloRecarga">
+    <form id="formRecarga" novalidate>
+      <h2 id="tituloRecarga">Recargar saldo</h2>
+      <p class="tenue">Es una recarga simulada: no se cobra nada.</p>
+      <div class="montos"><button type="button" class="boton boton-suave" data-monto="500">$ 500</button><button type="button" class="boton boton-suave" data-monto="1000">$ 1.000</button><button type="button" class="boton boton-suave" data-monto="2000">$ 2.000</button></div>
+      <label class="campo">Monto<input name="monto" type="number" min="1" max="50000" step="0.01" inputmode="decimal"></label>
+      <p id="errorRecarga" class="aviso aviso-error" role="alert" hidden></p>
+      <div class="acciones"><button type="button" class="boton boton-suave" id="cancelar">Cancelar</button><button class="boton">Recargar</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

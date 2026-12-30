@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración · Peajes UY</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <div class="ancho barra-fila">
+      <p class="marca"><img src="favicon.svg" alt="" width="28" height="28">Peajes UY</p>
+      <nav aria-label="Secciones">
+        <a href="#resumen">Resumen</a><a href="#transito">Emular tránsito</a><a href="#propietarios">Propietarios</a><a href="#puestos">Puestos</a>
+      </nav>
+      <div class="barra-usuario"><span id="usuario"></span><button id="salir" class="boton boton-barra">Salir</button></div>
+    </div>
+  </header>
+  <main class="ancho" id="contenido" hidden>
+    <div data-vista="resumen" hidden>
+      <div class="titulo-fila">
+        <h1>Resumen</h1>
+        <fieldset class="segmentos" id="periodo">
+          <legend class="oculto">Período</legend>
+          <label><input type="radio" name="dias" value="7"><span>7 días</span></label>
+          <label><input type="radio" name="dias" value="30" checked><span>30 días</span></label>
+          <label><input type="radio" name="dias" value="180"><span>180 días</span></label>
+        </fieldset>
+      </div>
+      <dl class="indicadores panel" id="indicadores"></dl>
+      <div class="columnas">
+        <section class="panel"><h2>Recaudación por puesto</h2><div id="porPuesto"></div></section>
+        <section class="panel"><h2>Propietarios por estado</h2><div id="porEstado"></div></section>
+      </div>
+      <section class="panel"><h2>Últimos tránsitos</h2><div id="ultimos"></div></section>
+    </div>
+
+    <div data-vista="transito" hidden>
+      <h1>Emular tránsito</h1>
+      <div class="columnas">
+        <form class="panel" id="formTransito" novalidate>
+          <label class="campo">Puesto<select name="puesto"></select></label>
+          <div id="tarifas"></div>
+          <label class="campo">Matrícula<input name="matricula" list="matriculas" autocomplete="off" placeholder="ABC1234"></label>
+          <datalist id="matriculas"></datalist>
+          <label class="campo">Fecha y hora<input name="fecha" type="datetime-local"></label>
+          <p id="errorTransito" class="aviso aviso-error" role="alert" hidden></p>
+          <button class="boton">Registrar tránsito</button>
+        </form>
+        <section id="ticket" aria-live="polite"></section>
+      </div>
+    </div>
+
+    <div data-vista="propietarios" hidden>
+      <h1>Propietarios</h1>
+      <div class="maestro">
+        <section class="panel">
+          <form id="formBuscar" class="buscar" role="search"><label class="campo">Cédula o nombre<input name="texto" type="search" autocomplete="off"></label><button class="boton">Buscar</button></form>
+          <p id="errorBuscar" class="aviso aviso-error" role="alert" hidden></p>
+          <ul id="lista" class="lista"></ul>
+        </section>
+        <section id="detalle">
+          <p id="sinSeleccion" class="vacio panel">Elegí un propietario para ver su cuenta, cambiar su estado o asignarle bonificaciones.</p>
+          <div id="ficha" hidden>
+            <div class="panel" id="datos"></div>
+            <form class="panel" id="formEstado" novalidate>
+              <h2>Cambiar estado</h2>
+              <div class="en-linea"><label class="campo">Nuevo estado<select name="estado"></select></label><button class="boton">Cambiar estado</button></div>
+              <p class="tenue" id="ayudaEstado"></p>
+              <p class="aviso aviso-error" role="alert" hidden></p>
+            </form>
+            <form class="panel" id="formBonificacion" novalidate>
+              <h2>Bonificaciones</h2>
+              <div id="asignadas"></div>
+              <div class="en-linea"><label class="campo">Bonificación<select name="bonificacion"></select></label><label class="campo">Puesto<select name="puesto"></select></label><button class="boton">Asignar bonificación</button></div>
+              <p class="aviso aviso-error" role="alert" hidden></p>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div data-vista="puestos" hidden>
+      <h1>Puestos y tarifas</h1>
+      <div id="puestos" class="puestos"></div>
+    </div>
+  </main>
+</body>
+</html>
